@@ -12,7 +12,7 @@ export class TestBenchTranslationsController extends TaonBaseController {
 
   @POST()
   [TestbenchTest.shouldTranslateMessage](): Taon.Response<string> {
-    //#region @backendFunc
+    //#region @websqlFunc
     return async (_req, _res, requestResults) => {
       if (!requestResults?.t) {
         throw new Error('Backend translation context is unavailable.');

@@ -198,8 +198,11 @@ var TestbenchContext = Taon.createContext(() => ({
     TestbenchAutomaticContext,
     TestbenchStorageContext,
   },
+  logs: {
+    // routes: true,
+  },
   database: true,
-  disabledRealtime: false,
+  disabledRealtime: true,
 }));
 
 //#endregion

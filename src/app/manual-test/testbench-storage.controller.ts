@@ -66,7 +66,7 @@ export class TestbenchStorageController extends TaonBaseStorageController<
         runtime,
         storageAvailable:
           runtime === 'Node.js'
-            ? Boolean(this.ctx.bucketFileDbLocationBase)
+            ? Boolean(this.ctx.dbLocation.bucketFileDbLocationBase)
             : Boolean(this.ctx.R2),
         privateAssetSigningConfigured: hasTestbenchStorageSecret(),
       };

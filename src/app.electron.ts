@@ -21,10 +21,10 @@ function createWindow(): BrowserWindow {
     width: size.width * (3 / 4),
     height: size.height * (3 / 4),
     webPreferences: {
-      nodeIntegration: true,
-      allowRunningInsecureContent: serve,
-      contextIsolation: false,
-      webSecurity: !serve,
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true,
+      preload: path.join(__dirname, 'preload.js'),
     },
   });
 

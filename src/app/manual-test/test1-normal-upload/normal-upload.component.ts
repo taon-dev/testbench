@@ -10,13 +10,14 @@ import {
   uploadNormalFile,
   verifyDownloadedFile,
 } from '../testbench-storage.utils';
+import { JsonPipe } from '@angular/common';
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
 @Component({
   selector: 'app-test1-normal-upload',
   standalone: true,
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, JsonPipe],
   templateUrl: './normal-upload.component.html',
   styleUrl: './normal-upload.component.scss',
 })
@@ -73,6 +74,7 @@ export class NormalUploadComponent {
       this.sha256.set(hash);
       this.message.set('Upload and anonymous download verification succeeded.');
     } catch (error) {
+      console.error(error)
       this.error.set(formatManualTestError(error));
       this.message.set('');
     } finally {
@@ -88,6 +90,7 @@ export class NormalUploadComponent {
       try {
         await deleteTestbenchAsset(this.api, uploaded.key);
       } catch (error) {
+        console.error(error)
         this.error.set(formatManualTestError(error));
         return;
       }

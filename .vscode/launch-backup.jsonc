@@ -106,7 +106,8 @@
       "runtimeArgs": [
         "--serve",
         ".",
-        "--remote-debugging-port=9888"
+        "--remote-debugging-port=9888",
+        "--TAON_LOCAL_DEV"
       ],
       "windows": {
         "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd"
