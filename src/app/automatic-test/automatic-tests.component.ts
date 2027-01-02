@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, JsonPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -8,7 +8,7 @@ import type { AutomaticTestResult } from './automatic-test.types';
 @Component({
   selector: 'app-automatic-tests',
   standalone: true,
-  imports: [DecimalPipe, MatButtonModule],
+  imports: [DecimalPipe, MatButtonModule, JsonPipe],
   templateUrl: './automatic-tests.component.html',
   styleUrl: './automatic-tests.component.scss',
 })

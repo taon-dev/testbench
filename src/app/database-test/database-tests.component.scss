@@ -1,0 +1,72 @@
+.database-tests {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 24px;
+}
+.environment {
+  margin: 8px 0;
+}
+.summary,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+.test-group {
+  margin-top: 28px;
+}
+.group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.test-case {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+.test-status {
+  min-width: 85px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.test-status[data-status='pending'] {
+  color: #64748b;
+  background: #eef2f7;
+}
+.test-status[data-status='running'] {
+  color: #2563eb;
+  background: #dbeafe;
+}
+.test-status[data-status='passed'] {
+  color: #16a34a;
+  background: #dcfce7;
+}
+.test-status[data-status='failed'] {
+  color: #dc2626;
+  background: #fee2e2;
+}
+.test-status[data-status='skipped'] {
+  color: #a16207;
+  background: #fef3c7;
+}
+.test-details {
+  flex: 1;
+  min-width: 0;
+}
+.test-details p {
+  margin: 4px 0;
+}
+.test-error {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #b00020;
+}

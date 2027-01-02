@@ -12,6 +12,7 @@ import { HttpErrorTests } from './http-errors/http-errors.tests.service';
 import { RequestParameterTests } from './request-parameters/request-parameters.tests.service';
 import { ResponsePrimitiveTests } from './response-primitives/response-primitives.tests.service';
 import { TranslationTests } from './translations/translations.tests.service';
+import { HttpResponseError } from 'ng2-rest/src';
 
 @Injectable({ providedIn: 'root' })
 export class AutomaticTestRunner {
@@ -61,7 +62,11 @@ export class AutomaticTestRunner {
         status: 'failed',
         durationMs: performance.now() - startedAt,
         error:
-          error instanceof Error ? error.stack || error.message : String(error),
+          error instanceof HttpResponseError
+            ? error.body.json
+            : error instanceof Error
+              ? error.stack || error.message
+              : String(error),
       };
     }
   }

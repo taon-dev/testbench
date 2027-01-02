@@ -17,20 +17,15 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import {
-  ActivatedRoute,
   Router,
-  Routes,
   provideRouter,
   withComponentInputBinding,
   withHashLocation,
 } from '@angular/router';
+import { ActivatedRoute, Routes } from '@angular/router'; // @browser
 import { provideServiceWorker } from '@angular/service-worker';
-import {
-  RenderMode,
-  ServerRoute,
-  provideServerRendering,
-  withRoutes,
-} from '@angular/ssr';
+import { RenderMode, provideServerRendering } from '@angular/ssr';
+import { ServerRoute, withRoutes } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { TranslationManager } from '@taon-dev/i18n/src';
 import { providePrimeNG } from 'primeng/config'; // @browser
@@ -40,6 +35,7 @@ import { TaonStor } from 'taon-storage/src';
 
 import { TestbenchAutomaticContext } from './app/automatic-test/automatic-test.context';
 import { AutomaticTestsComponent } from './app/automatic-test/automatic-tests.component'; // @browser
+import { DatabaseTestsComponent } from './app/database-test/database-tests.component'; // @browser
 import { ManualTestsComponent } from './app/manual-test/manual-tests.component'; // @browser
 import { configureTestbenchStorageSecret } from './app/manual-test/testbench-storage-secret';
 import { TestbenchStorageContext } from './app/manual-test/testbench-storage.context';
@@ -52,16 +48,25 @@ import { ENV_ANGULAR_NODE_APP_BUILD_PWA_DISABLE_SERVICE_WORKER } from './lib/env
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [MatTabsModule, AutomaticTestsComponent, ManualTestsComponent],
+  imports: [
+    MatTabsModule,
+    AutomaticTestsComponent,
+    DatabaseTestsComponent,
+    ManualTestsComponent,
+  ],
   template: `
     <mat-tab-group
       [selectedIndex]="selectedTab()"
       (selectedIndexChange)="onTabChange($event)">
-      <mat-tab label="Automatic Tests">
+      <mat-tab label="Request / Response Tests">
         <app-automatic-tests />
       </mat-tab>
 
-      <mat-tab label="Manual Tests">
+      <mat-tab label="Database Tests">
+        <app-database-tests />
+      </mat-tab>
+
+      <mat-tab label="Binary Upload / Download Tests">
         <app-manual-tests />
       </mat-tab>
     </mat-tab-group>
@@ -78,7 +83,8 @@ export class TestbenchApp implements OnInit {
     void Taon.removeLoader(1000);
 
     this.route.queryParamMap.subscribe(params => {
-      this.selectedTab.set(params.get('tab') === 'manual' ? 1 : 0);
+      const tab = params.get('tab');
+      this.selectedTab.set(tab === 'database' ? 1 : tab === 'binary' ? 2 : 0);
     });
   }
 
@@ -92,7 +98,7 @@ export class TestbenchApp implements OnInit {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
-        tab: index === 1 ? 'manual' : 'automatic',
+        tab: index === 0 ? 'request' : index === 1 ? 'database' : 'binary',
       },
       queryParamsHandling: 'merge',
     });

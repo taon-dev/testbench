@@ -1,0 +1,81 @@
+<main class="database-tests">
+  <h1>Database Tests</h1>
+  <div class="environment">
+    <strong>Runtime:</strong> {{ runtime() }} &nbsp; <strong>Database:</strong>
+    {{ database() }}
+  </div>
+  <div
+    class="summary"
+    aria-live="polite">
+    <span>Total: {{ counts().total }}</span
+    ><span>Passed: {{ counts().passed }}</span
+    ><span>Failed: {{ counts().failed }}</span>
+    <span>Running: {{ counts().running }}</span
+    ><span>Pending: {{ counts().pending }}</span
+    ><span>Skipped: {{ counts().skipped }}</span>
+  </div>
+  <div class="actions">
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="runningAll()"
+      (click)="startAll()">
+      {{ runningAll() ? 'Running tests...' : 'Start All Tests' }}
+    </button>
+    <button
+      mat-button
+      [disabled]="runningAll() || counts().failed === 0"
+      (click)="runFailed()">
+      Run Failed Tests
+    </button>
+    <button
+      mat-button
+      (click)="exportJson()">
+      Copy JSON Report
+    </button>
+    <small>Total duration: {{ totalDurationMs() | number: '1.0-2' }} ms</small>
+  </div>
+  @for (group of groups(); track group[0]) {
+    <section class="test-group">
+      <div class="group-heading">
+        <h2>{{ group[0] }}</h2>
+        <button
+          mat-button
+          [disabled]="runningAll()"
+          (click)="runCategory(group[0])">
+          Run category
+        </button>
+      </div>
+      @for (test of group[1]; track test.id) {
+        <article class="test-case">
+          <div
+            class="test-status"
+            [attr.data-status]="test.status">
+            {{ test.status }}
+          </div>
+          <div class="test-details">
+            <strong>{{ test.name }}</strong>
+            <p>{{ test.description }}</p>
+            @if (test.durationMs !== undefined) {
+              <small
+                >Duration: {{ test.durationMs | number: '1.0-2' }} ms</small
+              >
+            }
+            @if (test.skipReason) {
+              <pre class="test-error">Skipped: {{ test.skipReason }}</pre>
+            }
+            @if (test.error) {
+              <pre class="test-error">{{ test.error | json }}</pre>
+            }
+          </div>
+          <button
+            mat-button
+            [disabled]="test.status === 'running' || runningAll()"
+            (click)="runTest(test.id)">
+            Run
+          </button>
+        </article>
+      }
+    </section>
+  }
+</main>

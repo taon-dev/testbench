@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { TaonBaseAngularService } from 'taon/src';
 
+import { TestBenchDatabaseController } from '../database-test/testbench-database.controller';
+
 import { TestBenchCircularController } from './circular-references/testbench-circular.controller';
 import { TestBenchEntityController } from './entity-mapping/testbench-entity.controller';
 import { TestBenchErrorsController } from './http-errors/testbench-errors.controller';
@@ -20,5 +22,9 @@ export class TestBenchApiService extends TaonBaseAngularService {
 
   readonly httpErrors = this.inject(TestBenchErrorsController);
 
-  readonly testBenchTranslationsController = this.inject(TestBenchTranslationsController);
+  readonly testBenchTranslationsController = this.inject(
+    TestBenchTranslationsController,
+  );
+
+  readonly database = this.inject(TestBenchDatabaseController);
 }
